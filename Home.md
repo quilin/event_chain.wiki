@@ -43,7 +43,7 @@ TIPS:
 
 8. There are also shorter methods for you: like "twice" or "onceAndMore".
 
-Cycle events.
+## Cycle events.
 
 Once and any creates some sort of regexp for your events. Any looks like /[e]+?/, once /[e]/. But what if you want not just one event but subchain of events to be handled any times? You can use the very same "any" method with different arguments:
 
