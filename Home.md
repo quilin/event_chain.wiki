@@ -4,16 +4,16 @@ Can be pretty useful in drag'n'drops, web-version of graphical editors and brows
 
 You can describe the simple chain of events like this:
 
-  var elementToGetEventsFrom = document.getElementById("MyEventLayer");
-  var eventChain = new EventChain(elementToGetEventsFrom)
-    .once("click", function () { console.log("Initial click!"); });
-    .once("click", document.body, function () { this.log("Body clicked!"); }, console)
-    .any("mousemove", document, function (evt) { console.log(evt.clientX, evt.clientY); })
-    .once({ keydown: 27 }, function () { console.log("27 keydown"); })
-    .cancel({ keydown: 32})
-    .atLast(function () { console.log("Chain is done"); });
+    var elementToGetEventsFrom = document.getElementById("MyEventLayer");
+    var eventChain = new EventChain(elementToGetEventsFrom)
+      .once("click", function () { console.log("Initial click!"); });
+      .once("click", document.body, function () { this.log("Body clicked!"); }, console)
+      .any("mousemove", document, function (evt) { console.log(evt.clientX, evt.clientY); })
+      .once({ keydown: 27 }, function () { console.log("27 keydown"); })
+      .cancel({ keydown: 32})
+      .atLast(function () { console.log("Chain is done"); });
 
-  eventChain.init();
+    eventChain.init();
 
 It works this way:
 1. We see the "once" handler for "click" event, so we first attach a listener to the element with Id "MyEventLayer".
@@ -36,13 +36,13 @@ Cycle events.
 
 Once and any creates some sort of regexp for your events. Any looks like /[e]+?/, once /[e]/. But what if you want not just one event but subchain of events to be handled any times? You can use the very same "any" method with different arguments:
 
-  eventChain
-    .any(function (chain) {
-      return chain
-        .once("mousedown", function (evt) { this.log("mousedown"); })
-        .any("mousemove", document, function (evt) { this.log(evt.clientX, evt.clientY); })
-        .once("mouseup", function (evt) { this.log("mouseup"); });
-    }, console)
-    .init();
+    eventChain
+      .any(function (chain) {
+        return chain
+          .once("mousedown", function (evt) { this.log("mousedown"); })
+          .any("mousemove", document, function (evt) { this.log(evt.clientX, evt.clientY); })
+          .once("mouseup", function (evt) { this.log("mouseup"); });
+      }, console)
+      .init();
     
 The event chain you return from "any" handler should not have "atLast" event and should not be "init"iated. It will be handled by the library.
